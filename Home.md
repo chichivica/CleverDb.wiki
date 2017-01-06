@@ -43,4 +43,9 @@ The name of the **CleverObject** and **CleverAttribute** must be **less then 255
 and the attribute of String type must be **less then 3000** symbols length.
 
 
-## Data structure
+## Three hierachy
+
+Data in the databse stored in hierachy manner.  
+![Hierachy structure](https://s39h.storage.yandex.net/rdisk/3b7db8e658f1c0c94e88a58b11bdeb1a1e878ef3b5ba4b3fc8506b15a347fa5c/586f9be2/buFVWohw7MJZs_1r4jQ1MATnjIlXSXceR4n9vWKSjW4FO9X6zCC-l5qN5ye5yf0mzzehqJWKlxxWanTJis0ZKg==?uid=0&filename=HierachyStructure.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&fsize=2151315&hid=4eaaf00e7cd893ac77e94c627de83a28&media_type=image&tknv=v2&etag=a4b66adfccb5c800eabac4d1d94abc27&rtoken=kwpELmvGUTg8&force_default=no&ycrid=na-ef3ba47f8aed984480c55bcbbd22ca5d-downloader3h&ts=5456d04553c80&s=180b9410289965a34b308bea67c0991bea707ca61dfbfd47d2353957b317bdb2&bp=/29/6/data-0.18:16615718969:2151315&pb=U2FsdGVkX19xD0T09OLReNbg45q7xTOnC_7XWJ1hzJPOvQD5lXoLnialNmPaKhTz-e3Kikg4slaej33dKwQumuVYKrB0AJRFWQ-bfF1nGTo=)
+
+
