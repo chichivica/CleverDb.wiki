@@ -87,3 +87,24 @@ total tree depth equal 10. Example of one such tree shown below:
 ![one tree example](https://goo.gl/GamJyG)
 
 In the sample databse there are **44** distinct trees, and overall capacity **29691** objects.
+
+## Databse tables
+### [CleverObjects]
+**[CleverObjects]** is the main table as follows <br/>
+```
++-----+-------------+----------+
+|  Id |     Name    | ParentId |
++-----+-------------+----------+
+|  1  | pump#263852 |   NULL   |
++-----+-------------+----------+
+|  2  | pump#433595 |   NULL   |
++-----+-------------+----------+
+| ... |     ...     |    ...   |
++-----+-------------+----------+
+|  5  |  pump#88746 |     1    |
++-----+-------------+----------+
+```
+Simply contains object hierachy 
+
+### [CleverObjectAttributes]
+**[CleverObjectAttributes]** describes 
