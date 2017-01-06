@@ -10,7 +10,7 @@ The main part of the project is CleverDb Web Api which provides four main operat
 
 # Data structure
 ## Object format
-Distinct element in the Databse named **CleverObject** has three main fields
+Distinct element in the databse named **CleverObject** and has four main fields
 
     - id
     - name
