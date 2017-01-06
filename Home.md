@@ -86,4 +86,4 @@ total tree depth equal 10. Example of one such tree shown below:
 
 ![one tree example](https://goo.gl/GamJyG)
 
-Inthe sample databse there are 44 distinct trees, and overall capacity 29691 objects.
+In the sample databse there are **44** distinct trees, and overall capacity **29691** objects.
