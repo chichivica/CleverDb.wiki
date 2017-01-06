@@ -47,8 +47,43 @@ and the attribute of String type must be **less then 3000** symbols length.
 
 Data in the databse stored in hierachy manner. 
  
-![Hierachy structure](https://s39h.storage.yandex.net/rdisk/3b7db8e658f1c0c94e88a58b11bdeb1a1e878ef3b5ba4b3fc8506b15a347fa5c/586f9be2/buFVWohw7MJZs_1r4jQ1MATnjIlXSXceR4n9vWKSjW4FO9X6zCC-l5qN5ye5yf0mzzehqJWKlxxWanTJis0ZKg==?uid=0&filename=HierachyStructure.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&fsize=2151315&hid=4eaaf00e7cd893ac77e94c627de83a28&media_type=image&tknv=v2&etag=a4b66adfccb5c800eabac4d1d94abc27&rtoken=kwpELmvGUTg8&force_default=no&ycrid=na-ef3ba47f8aed984480c55bcbbd22ca5d-downloader3h&ts=5456d04553c80&s=180b9410289965a34b308bea67c0991bea707ca61dfbfd47d2353957b317bdb2&bp=/29/6/data-0.18:16615718969:2151315&pb=U2FsdGVkX19xD0T09OLReNbg45q7xTOnC_7XWJ1hzJPOvQD5lXoLnialNmPaKhTz-e3Kikg4slaej33dKwQumuVYKrB0AJRFWQ-bfF1nGTo=)
+![Hierachy structure](https://goo.gl/AJPYmi)
 
 Each **CleverObject** has [0..1] parent object, and [0..*] children.
  
+# Database 
+## Sample objectes description
+Sample databse for this project can be downloaded via the [link](https://yadi.sk/d/NVdskj3y37HQGV). <br/>
+In this database randomly generated objects of the following types:
 
+     - Pump
+     - Car 
+     - Employee
+     - Book
+
+Each of which has [3-6] mandatory attributes:
+
+    - Pump has "Дата установки", "Масса", "Производитель"
+    - Car has "Дата выпуска", "Мощность двигателя", "Производитель"
+    - Employee has "Год рождения", "Имя", "Фамилия", "Место жительства", "Рост", "Вес"
+    - Book has "Дата выпуска", "Количество страниц", "Издательство"
+
+To addition to this mandatory attributes each object has up to 15 randomly generated **CleverAttributes** of arbitrary type with randomly generated name and value, for example:
+
+```
+{
+   dateTimeAttrName_0024K : "2007-10-12 00:00:00.000",
+   dateTimeAttrName_003E1 : "1998-10-22 00:00:00.000",
+   stringAttributeName_00120 : "stringValue_MH4T3",
+   stringAttributeName_0033P : "stringValue_273VH",
+   doubleAttrName_0028N : 417557.82,
+   doubleAttrName_002UQ : 596724,41
+}
+```
+## Data tree description
+In the generated database each randomly generated object of the previously described structure has 1..4 children nodes,
+total tree depth equal 10. Example of one such tree shown below:
+
+![one tree example](https://goo.gl/GamJyG)
+
+Inthe sample databse there are 44 distinct trees, and overall capacity 29691 objects.
