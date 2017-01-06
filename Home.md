@@ -1,6 +1,6 @@
 
 # About
-This project represents some kind of simple no-sql database which is based on SQL Server 2008.<br/>
+This project represents some kind of simple no-sql database which is based over SQL Server 2008.<br/>
 The main part of the project is CleverDb Web Api which provides four main operation over the data by using json data format <br/>
 
     1. Insert data
