@@ -19,7 +19,7 @@ Distinct element in the databse named **CleverObject** and has four main fields
 Attributes of the **CleverObject** can be in three supported data types:
 
     - String
-    - DateTime [in unix data representation (for instance: new Date(1483693654) will be equal 06.01.2017 12:08)]
+    - DateTime [dd.MM.yyyy hh:mm:ss]
     - Double
 
 
@@ -33,7 +33,7 @@ So the simple **CleverObject** might have the following form
     "parentId" : 324234,
     "attributes" : { 
       "power" : 324.342,
-      "manufactured" : new Date(981115875),
+      "manufactured" : "08.01.2017 4:06:58",
       "manufacturer" : "Bosh Inc"
     }
 }
