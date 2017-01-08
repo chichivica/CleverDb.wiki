@@ -145,3 +145,46 @@ and is used to store additional accessibility information about CleverObject, an
 
 This approach described in [Transact-SQL Cookbook](https://www.amazon.com/Transact-SQL-Cookbook-Help-Database-Programmers-ebook/dp/B0028N4WCO/ref=mt_kindle?_encoding=UTF8&me=) and [Microsoft SQL Server 2000](https://www.amazon.com/Microsoft-Server-2000-Developer-VERSION/dp/B000050AVL)
 
+## Stored Procedures
+### [GetSubTreeForTheNode]
+This procedure receives CleverObject Id as a single argument and prints all the nodes in the subtree (including root of the subtree) in the following format:
+
+```
++----------+-------------+----------+-------+
+| ObjectId |    Depth    | ParentId | Depth |
++----------+-------------+----------+-------+
+|    127   | pump#661921 |    68    |   6   |
++----------+-------------+----------+-------+
+|    245   | pump#682474 |    127   |   7   |
++----------+-------------+----------+-------+
+|    470   | pump#507414 |    245   |   8   |
++----------+-------------+----------+-------+
+|    ...   |     ...     |    ...   |  ...  |
++----------+-------------+----------+-------+
+|   6039   | pump#877717 |   3174   |   12  |
++----------+-------------+----------+-------+
+```
+This procedure is used by API to fetch subtree for the node.
+
+### [InsertCleverObjectAttributes]
+This procedure takes single arguments of the Type [CleverAttributeType] table. And store this attributes to the  [CleverObjectAttributes] table. The [CleverAttributeType] type describes all the attributes for the newly created CleverObject. 
+
+### [BuildSubtreePathsIterative]
+This procedure takes CleverObject Id as a single argument and builds [ObjectPaths] paths for each node in the subtree for the specified CleverObject (including the object itself).
+
+### [RebuildPathsForDb] 
+This procedure colled once when database newly generated or [ObjectPaths] was dropped.  <br/>
+This procedure just loops thourgh all the distinct subtree roots in the [CleverObjects] table (through nodes whoes parentId column _is null_) and calls for each root [BuildSubtreePathsIterative] procedure.
+
+```
+-- Get next objectId
+SELECT TOP 1 @ObjId = Id
+FROM [CleverDb].[dbo].[CleverObjects]
+WHERE Id > @ObjId and ParentId is null
+ORDER BY Id
+```
+
+### [CreatePathForObject]
+This procedure takes single CleverObject Id argument. And builds for it a single row in [ObjectPaths] table. <br/>
+Actually this procedure called when new CleverObject already created, and to maintain [ObjectPaths] table.
+
