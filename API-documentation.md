@@ -17,7 +17,7 @@ This method takes clever object in [specified format](https://github.com/chichiv
     "parentId" : 324234,
     "attributes" : { 
       "power" : 324.342,
-      "manufactured" : new Date(981115875),
+      "manufactured" : "01.01.2017 4:06:58",
       "manufacturer" : "Bosh Inc"
     }
 }
@@ -37,7 +37,7 @@ API responses with the JSON document - newly inserted CleverObject and provides 
   "parentId" : 324234,
   "attributes": {
     "power": 324.342,
-    "manufactured": "12.01.1970 8:31:55",
+    "manufactured": "01.01.2017 4:06:58",
     "manufacturer": "Bosh Inc"
   }
 }
