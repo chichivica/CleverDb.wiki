@@ -107,4 +107,21 @@ is the main table as follows <br/>
 Simply contains object hierachy 
 
 ### [CleverObjectAttributes]
-describes 
+stores attributes attributes for each object in the following format: 
+```
++-----+----------------+-------------+-------------------------+-------------+----------+----------------+
+|  Id |      Name      | StringValue | DateTimeValue           | DoubleValue | Type     | CleverObjectId |
++-----+----------------+-------------+-------------------------+-------------+----------+----------------+
+|  1  | Дата установки |     NULL    | 1998-07-27 00:00:00.000 |     NULL    | DateTime |        1       |
++-----+----------------+-------------+-------------------------+-------------+----------+----------------+
+|  2  |      Масса     |     NULL    |           NULL          |     689     |  Double  |        1       |
++-----+----------------+-------------+-------------------------+-------------+----------+----------------+
+|  3  |  Производитель |   Bosh Inc  |           NULL          |     NULL    |  String  |        1       |
++-----+----------------+-------------+-------------------------+-------------+----------+----------------+
+| ... |       ...      |     ...     |           ...           |     ...     |    ...   |       ...      |
++-----+----------------+-------------+-------------------------+-------------+----------+----------------+
+```
+This table contains double primary key on fields "Name" and "CleverObjectId", so this pair must be uniq.
+In other words in a signle CleverObject attribute names must distinguish.
+Id field is just a counter.
+
