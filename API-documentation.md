@@ -244,4 +244,82 @@ Each and every CleverQuery translated to raw sql syntax. Supported query operato
 
 [{"attribute" : { "Издательство" : { "$eq" : "52XKC5MCER8M1DP" } } }]
 
+//books with page count between 300 and 500 pages
+[{"attribute" : { "Количество страниц" : { "$lt" : 500 } } },
+{"attribute" : { "Количество страниц" : { "$gt" : 300 } } }]
 
+
+[{"attribute" : { "Дата выпуска" : { "$lt" : "2005-08-15" } } },
+{"attribute" : { "Количество страниц" : { "$lt" : 300 } } },
+{"attribute" : { "Издательство" : { "$in" : "ZJ%" } } }]
+```
+
+Please do note, you can use Sql-like manner when query with "$in" operator --> ***use %***
+
+
+
+# Exceptions
+
+When something goes wrong api returns several exceptions: 
+
+    - InvalidObjectFormatException
+    - InvalidQueryFormatException
+    - SqlException 
+    - Some few .NET exceptions, when inner logic is giving a daisy (please notify me about that)
+
+## InvalidObjectFormatException
+
+Thrown when you are trying to insert object in incorrect format:
+
+***Request***
+```
+{
+    "1name" : "Насос",
+    "attributes" : 
+    { 
+    	"Мощность" : 989
+    }
+}
+```
+***Response***
+```
+{
+  "Exception": "InvalidObjectFormatException",
+  "Message": "Object doesn't have name property and/or it is wrong named"
+}
+```
+***Request***
+```
+{
+    "name" : " blabla ...270 simbols omitted here ...blah ",
+    "attributes" : 
+    { 
+    	"Мощность" : 989
+    }
+}
+```
+***Response***
+```
+{
+  "Exception": "InvalidObjectFormatException",
+  "Message": "Object blabla ...270 simbols omitted here ...blah has name with length greater then 255 simbols"
+}
+```
+
+## InvalidQueryFormatException
+
+Thrown when you had a mistake in CleverObject query
+
+***Request***
+```
+[{"attribut" : { "Дата выпуска" : { "$lt" : "2005-08-15" } } },
+{"attribute" : { "Количество страниц" : { "$lt" : 300 } } },
+{"attribute" : { "Издательство" : { "$in" : "ZJ%" } } }]
+```
+***Response***
+```
+{
+  "Exception": "InvalidQueryFormatException",
+  "Message": "query type you have provided is invalid. You must query class or its attributes"
+}
+```
