@@ -328,10 +328,12 @@ Thrown when you had a mistake in CleverObject query
 [{"attribute" : { "Дата выпуска" : { "$l" : "2005-08-15" } } }]
 ```
 ***Response***
+```
 {
   "Exception": "InvalidQueryFormatException",
   "Message": "operation type you have provided is not supported. Look up the documentation to see legal operations"
 }
+```
 
 ## SqlException
 
