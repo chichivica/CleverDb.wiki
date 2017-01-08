@@ -110,7 +110,7 @@ Simply contains object hierachy
 stores attributes attributes for each object in the following format: 
 ```
 +-----+----------------+-------------+-------------------------+-------------+----------+----------------+
-|  Id |      Name      | StringValue | DateTimeValue           | DoubleValue | Type     | CleverObjectId |
+|  Id |      Name      | StringValue |      DateTimeValue      | DoubleValue |   Type   | CleverObjectId |
 +-----+----------------+-------------+-------------------------+-------------+----------+----------------+
 |  1  | Дата установки |     NULL    | 1998-07-27 00:00:00.000 |     NULL    | DateTime |        1       |
 +-----+----------------+-------------+-------------------------+-------------+----------+----------------+
@@ -122,6 +122,26 @@ stores attributes attributes for each object in the following format:
 +-----+----------------+-------------+-------------------------+-------------+----------+----------------+
 ```
 This table contains double primary key on fields "Name" and "CleverObjectId", so this pair must be uniq.
-In other words in a signle CleverObject attribute names must distinguish.
-Id field is just a counter.
+In other words in a signle CleverObject attribute names must distinguish. Id field is just a counter.
+
+### [ObjectPaths]
+
+This table looks like the following:
+
+```
++----------+-------+----------+
+| ObjectId | Depth |   Path   |
++----------+-------+----------+
+|    ...   |  ...  |    ...   |
++----------+-------+----------+
+|    14    |   3   | .1.6.14. |
++----------+-------+----------+
+|    15    |   3   | .1.6.15. |
++----------+-------+----------+
+|    16    |   3   | .2.7.16. |
++----------+-------+----------+
+```
+and is used to store additional accessibility information about CleverObject, and then use that information when querying hierarchical table [CleverObjects]. [ObjectPaths] table records the path to, and the depth of, each node in the [CleverObjects] table.
+
+This approach described in [Transact-SQL Cookbook](https://www.amazon.com/Transact-SQL-Cookbook-Help-Database-Programmers-ebook/dp/B0028N4WCO/ref=mt_kindle?_encoding=UTF8&me=) and [Microsoft SQL Server 2000](https://www.amazon.com/Microsoft-Server-2000-Developer-VERSION/dp/B000050AVL)
 
