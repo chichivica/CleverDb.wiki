@@ -1,4 +1,4 @@
-# Clever API
+# CleverDb API
 this project currently supports only 4 simple operations on CleverObjects:
 
     - insert clever object
@@ -188,8 +188,8 @@ Query syntax for this project was inspired by query syntax of [MongoDb] https://
 ## Entity type
 The first part of the query is entity type you query about. This field can have the following values:
 
-    - "class" when you need to query CleverObjects fields such as "Id", "Name", "ParentId"
-    - "attributes" when you need to query attributes of CleverObjects
+    + "class" - when you need to query CleverObjects fields such as "Id", "Name", "ParentId"
+    + "attributes" - when you need to query attributes of CleverObjects
 
 ***Examples***
 
@@ -321,5 +321,37 @@ Thrown when you had a mistake in CleverObject query
 {
   "Exception": "InvalidQueryFormatException",
   "Message": "query type you have provided is invalid. You must query class or its attributes"
+}
+```
+***Request***
+```
+[{"attribute" : { "Дата выпуска" : { "$l" : "2005-08-15" } } }]
+```
+***Response***
+{
+  "Exception": "InvalidQueryFormatException",
+  "Message": "operation type you have provided is not supported. Look up the documentation to see legal operations"
+}
+
+## SqlException
+
+When you provide query which produce invalid SQL query
+
+***Request***
+```
+{
+    "name" : "Насос29834",
+    parentId: 94875,
+    "attributes" : 
+    { 
+    	"Мощность" : 989
+    }
+}
+```
+***Response***
+```
+{
+  "Exception": "SqlException",
+  "Message": "The INSERT statement conflicted with the FOREIGN KEY SAME TABLE constraint \"FK_dbo.CleverObjects_dbo.CleverObjects_ParentId\". The conflict occurred in database \"CleverDb\", table \"dbo.CleverObjects\", column 'Id'."
 }
 ```
