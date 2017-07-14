@@ -84,7 +84,7 @@ To addition to this mandatory attributes each object has up to 15 randomly gener
 In the generated database each randomly generated object of the previously described structure has 1..4 children nodes,
 total tree depth equal 10. Example of one such tree shown below:
 
-![one tree example](http://imgur.com/pbRIRHT)
+![one tree example](http://i.imgur.com/pbRIRHT.jpg)
 
 In the sample databse there are **44** distinct trees, and overall capacity **29691** objects.
 
