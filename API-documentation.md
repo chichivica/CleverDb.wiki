@@ -183,7 +183,7 @@ response is array of JSON documents:
 
 Query syntax for this project was inspired by query syntax of [MongoDb] https://docs.mongodb.com/manual/reference/operator/query/). And and looks like following array of query objects:
 
-![query syntax](https://goo.gl/M348Wh)
+![query syntax](http://i.imgur.com/PEslqLb.jpg)
 
 ## Entity type
 The first part of the query is entity type you query about. This field can have the following values:
