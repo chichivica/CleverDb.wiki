@@ -43,11 +43,11 @@ The name of the **CleverObject** and **CleverAttribute** must be **less then 255
 and the attribute of String type must be **less then 3000** symbols length.
 
 
-## Three hierachy
+## Tree hierachy
 
 Data in the databse stored in hierachy manner. 
  
-![Hierachy structure](https://goo.gl/AJPYmi)
+![Hierachy structure](http://i.imgur.com/5Lk1JQQ.jpg)
 
 Each **CleverObject** has [0..1] parent object, and [0..*] children.
  
